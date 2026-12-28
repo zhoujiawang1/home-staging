@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home Staging</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.js" } }
+    </script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Home Staging</h1>
+      <p>See an empty home furnished, at real size, as you walk through it.</p>
+      <button id="tour" disabled>Start tour</button>
+      <button id="setup" class="secondary" disabled>Set up furniture</button>
+      <p id="status" role="status">Checking this device...</p>
+      <p class="note">
+        Keep clear of stairs and obstacles, and have someone walk with you. Layouts are saved only in
+        this browser. Clearing its history deletes them.
+      </p>
+    </main>
+  </body>
+</html>
