@@ -24,7 +24,7 @@ before(async () => {
     window.quest.installRuntime({ forceInstall: true });
     window.quest.position.set(0, 1.6, 0);
   });
-  await page.goto(`http://127.0.0.1:${server.address().port}/`);
+  await page.goto(process.env.SITE_URL ?? `http://127.0.0.1:${server.address().port}/`);
 });
 
 after(async () => {
@@ -49,7 +49,7 @@ const stand = async (x, z) => {
 };
 const aim = async (target) => {
   await page.evaluate(async (target) => {
-    const { Matrix4, Vector3, Quaternion } = await import('/vendor/three.module.js');
+    const { Matrix4, Vector3, Quaternion } = await import(new URL('vendor/three.module.js', location.href).href);
     const hand = window.quest.controllers.right;
     const head = window.quest.position;
     const from = new Vector3(head.x + 0.2, 1.3, head.z);
