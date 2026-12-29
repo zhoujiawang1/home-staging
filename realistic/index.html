@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realistic room example</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0; overflow: hidden; background: #222; color: #fff; font: 18px/1.4 system-ui, sans-serif; }
+      canvas { display: block; }
+      button { position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%); padding: 1rem 2rem; border: 0; border-radius: 0.8rem; background: #2f5d50; color: #fff; font: 600 1.2rem system-ui, sans-serif; }
+      p { position: fixed; left: 1rem; top: 0; text-shadow: 0 1px 3px #000; }
+      [hidden] { display: none; }
+    </style>
+    <script type="importmap">{ "imports": { "three": "../vendor/three.module.js" } }</script>
+    <script type="module" src="room.js"></script>
+  </head>
+  <body>
+    <p id="status" role="status">Loading the room...</p>
+    <button id="enter" hidden>Step inside</button>
+  </body>
+</html>
