@@ -14,14 +14,31 @@
   <body>
     <main>
       <h1>Home Staging</h1>
-      <p>See an empty home furnished, at real size, as you walk through it.</p>
-      <button id="tour" disabled>Start tour</button>
-      <button id="setup" class="secondary" disabled>Set up furniture</button>
-      <p id="status" role="status">Checking this device...</p>
+      <p>Map an empty house, furnish it at real size, and walk through it.</p>
+      <button id="here" hidden>Tour the house I'm in</button>
+      <section id="houses" aria-label="Houses"></section>
+      <p id="status" role="status"></p>
+      <form id="new">
+        <input name="name" required maxlength="60" placeholder="House name or address" aria-label="New house name" />
+        <button>Add house</button>
+      </form>
+      <label class="file">Import a house file <input id="import" type="file" accept=".json,application/json" /></label>
       <p class="note">
-        Keep clear of stairs and obstacles, and have someone walk with you. Layouts are saved only in
-        this browser. Clearing its history deletes them.
+        Keep clear of stairs and obstacles, and have someone walk with you. Houses are saved only in
+        this browser, and clearing its history deletes them. Export a house to keep a copy.
       </p>
     </main>
+    <template id="house">
+      <article>
+        <input maxlength="60" aria-label="House name" />
+        <p></p>
+        <div>
+          <button data-action="tour">Tour</button>
+          <button data-action="setup" class="secondary">Set up</button>
+          <button data-action="export" class="plain">Export</button>
+          <button data-action="delete" class="plain">Delete</button>
+        </div>
+      </article>
+    </template>
   </body>
 </html>
