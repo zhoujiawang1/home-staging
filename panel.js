@@ -107,7 +107,11 @@ export class Panel extends Mesh {
     c.textAlign = 'center';
     c.fillStyle = '#fff';
     c.font = '20px system-ui, sans-serif';
-    rooms.forEach((room) => c.fillText(room.name, ...at(center(room.corners))));
+    rooms.forEach((room) => {
+      const xs = room.corners.map((corner) => corner.x);
+      const width = (Math.max(...xs) - Math.min(...xs)) * scale - 10;
+      c.fillText(room.name, ...at(center(room.corners)), Math.max(width, 30));
+    });
     c.textAlign = 'left';
     if (marks.length > 1) line(marks, '#e8b04b', 6, false);
     marks.forEach((mark) => dot(mark, '#e8b04b', 8));
