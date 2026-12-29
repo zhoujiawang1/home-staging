@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/plan.test.js test/houses.test.js",
-    "test:headset": "node --test test/headset.test.js",
+    "test:headset": "node --test test/headset.test.js test/realistic.test.js",
     "vendor": "mkdir -p site/vendor && cp node_modules/three/build/three.module.js node_modules/three/build/three.core.js node_modules/three/LICENSE node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js site/vendor/"
   },
   "dependencies": {
