@@ -45,6 +45,11 @@ export function contains(corners, { x, z }) {
 
 export const roomAt = (rooms, point) => rooms.find((room) => contains(room.corners, point)) ?? null;
 
+/** Whether a piece is shown to a person in this room, which is null until one is recognised. */
+export function showsPiece({ rooms, roomOnly }, room, piece) {
+  return !roomOnly || !room || contains(room.corners, piece) || !roomAt(rooms, piece);
+}
+
 export const area = (corners) =>
   Math.abs(edges(corners).reduce((sum, [a, b]) => sum + a.x * b.z - b.x * a.z, 0)) / 2;
 

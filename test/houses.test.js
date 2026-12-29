@@ -78,3 +78,9 @@ test('rooms of the same type get numbered names', () => {
   assert.equal(roomName([{ name: 'Bedroom' }], 'Bedroom'), 'Bedroom 2');
   assert.equal(roomName([{ name: 'Bedroom 2' }], 'Bedroom'), 'Bedroom');
 });
+
+test('the current room only switch survives export and import', () => {
+  const house = houses.create('A');
+  houses.save({ ...house, roomOnly: true });
+  assert.equal(houses.import(houses.export(house.id)).roomOnly, true);
+});

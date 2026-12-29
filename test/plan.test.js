@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { alignment, apply, area, compose, contains, invert, longestWall, pointOnFloor, roomAt, wallSegments } from '../site/plan.js';
+import { alignment, apply, area, compose, contains, invert, longestWall, pointOnFloor, roomAt, showsPiece, wallSegments } from '../site/plan.js';
 
 const close = (a, b, tolerance = 1e-6) => {
   assert.ok(Math.hypot(a.x - b.x, a.z - b.z) < tolerance, `${JSON.stringify(a)} is not ${JSON.stringify(b)}`);
@@ -78,4 +78,21 @@ test('pointing down hits the floor, and pointing at the horizon does not', () =>
   close(pointOnFloor({ x: 0, y: 1, z: 0 }, { x: 0, y: -1, z: -1 }, 0), { x: 0, z: -1 });
   assert.equal(pointOnFloor({ x: 0, y: 1, z: 0 }, { x: 0, y: 0, z: -1 }, 0), null);
   assert.equal(pointOnFloor({ x: 0, y: 1, z: 0 }, { x: 0, y: -0.01, z: -1 }, 0), null);
+});
+
+const pair = [{ id: 'a', corners: square }, { id: 'b', corners: square.map((c) => ({ x: c.x + 5, z: c.z })) }];
+
+test('other rooms are shown unless the house shows the current room only', () => {
+  const inB = { x: 6, z: 1 };
+  assert.equal(showsPiece({ rooms: pair }, pair[0], inB), true);
+  assert.equal(showsPiece({ rooms: pair, roomOnly: true }, pair[0], inB), false);
+  assert.equal(showsPiece({ rooms: pair, roomOnly: true }, pair[1], inB), true);
+});
+
+test('showing the current room only never hides pieces that are in no room', () => {
+  assert.equal(showsPiece({ rooms: pair, roomOnly: true }, pair[0], { x: 4.5, z: 1 }), true);
+});
+
+test('everything is shown until a room is recognised', () => {
+  assert.equal(showsPiece({ rooms: pair, roomOnly: true }, null, { x: 6, z: 1 }), true);
 });

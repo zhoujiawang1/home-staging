@@ -16,6 +16,8 @@ and the app recognises the house and room the person is in.
   gives its up and must be lined up by hand: point at the two ends of one wall.
 - **Rooms** are mapped by pointing at corners, or taken from the Quest's own room scan.
 - **Doorways** are marked so that walls can hide furniture in other rooms without closing openings.
+- **Other rooms show through doorways by default.** A switch per house (`roomOnly`), on the house card and
+  in the setup menu, shows only the current room instead.
 - Furniture models are original, because Meta's sample models fall under its SDK licence.
 - Houses are stored only in the headset's browser. Export and import move them between devices.
 

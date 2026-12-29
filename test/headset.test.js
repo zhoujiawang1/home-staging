@@ -119,6 +119,8 @@ test('a new house is mapped room by room', async () => {
   await page.fill('#new input', '12 Oak Street');
   await page.click('#new button');
   await enter(card(0).locator('[data-action=setup]'));
+  const [x, y, z] = (await state()).panel;
+  assert.ok(Math.abs(y - 1.45) < 0.1 && Math.hypot(x, z) < 1.2, `the menu opens at eye level in front, not at ${[x, y, z]}`);
   await mapRoom(LIVING, 'Living room');
   assert.equal((await state()).room, 'Living room');
   await stand(0, -7);
@@ -179,6 +181,35 @@ test('after a restart the headset finds the house, the room and every piece', as
   const bedroom = apply(SHIFT, { x: 0, z: -7 });
   await stand(bedroom.x, bedroom.z);
   assert.equal((await state()).room, 'Bedroom');
+});
+
+test('a house can show only the room the person is in', async () => {
+  const visible = async () => (await state()).pieces.filter((p) => p.visible).map((p) => p.furniture);
+  assert.deepEqual(await visible(), ['bed', 'wardrobe', 'sofa'], 'by default the next room shows through the door');
+  await page.reload();
+  const box = card(0).getByLabel('Show only the room you are in');
+  assert.equal(await box.isChecked(), false);
+  await box.check();
+  await page.screenshot({ path: `${output}card.png` });
+  await enter(card(0).locator('[data-action=tour]'));
+  await until(() => window.staging.state().room);
+  const [living, bedroom] = [{ x: 0, z: 0 }, { x: 0, z: -7 }].map((point) => apply(SHIFT, point));
+  await stand(bedroom.x, bedroom.z);
+  assert.deepEqual(await visible(), ['bed', 'wardrobe']);
+  await stand(living.x, living.z);
+  assert.deepEqual(await visible(), ['sofa']);
+
+  await page.reload();
+  await enter(card(0).locator('[data-action=setup]'));
+  await until(() => window.staging.state().room);
+  assert.deepEqual(await visible(), ['sofa']);
+  await page.screenshot({ path: `${output}switch.png` });
+  await press('roomOnly');
+  assert.deepEqual(await visible(), ['bed', 'wardrobe', 'sofa'], 'the switch in the headset turns it off again');
+  await page.reload();
+  assert.equal(await card(0).getByLabel('Show only the room you are in').isChecked(), false);
+  await enter(card(0).locator('[data-action=tour]'));
+  await until(() => window.staging.state().room);
 });
 
 test('visitors cannot move furniture', async () => {

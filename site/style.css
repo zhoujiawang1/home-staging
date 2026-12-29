@@ -50,7 +50,7 @@ article {
   border-radius: 1rem;
   background: #fff;
 }
-article input {
+article input[type='text'] {
   width: 100%;
   padding: 0.2rem 0;
   border: 0;
@@ -59,13 +59,23 @@ article input {
   font-size: 1.4rem;
   font-weight: 600;
 }
-article input:focus {
+article input[type='text']:focus {
   border-color: #2f5d50;
   outline: none;
 }
 article p {
   margin: 0.2rem 0 1rem;
   color: #5c6068;
+}
+article label {
+  display: block;
+  margin-bottom: 1rem;
+}
+article label input {
+  width: 1.3rem;
+  height: 1.3rem;
+  vertical-align: middle;
+  accent-color: #2f5d50;
 }
 article div {
   display: flex;

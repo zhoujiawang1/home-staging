@@ -8,6 +8,7 @@ export const MAX_ANCHORS = 8;
  *   rooms:   { id, name, type, corners: [{ x, z }] }
  *   doors:   { a: { x, z }, b: { x, z } }
  *   pieces:  { id, furniture, x, z, yaw }
+ *   roomOnly: true to show only the furniture in the person's current room
  *   anchors: { id, x, z, yaw }, the real-world anchors that tie the plan to the building
  */
 export class Houses {
@@ -38,8 +39,8 @@ export class Houses {
   }
 
   export(id) {
-    const { name, rooms, doors, pieces } = this.get(id);
-    return JSON.stringify({ format: 'home-staging', version: 1, name, rooms, doors, pieces }, null, 2);
+    const { name, rooms, doors, pieces, roomOnly } = this.get(id);
+    return JSON.stringify({ format: 'home-staging', version: 1, name, rooms, doors, pieces, roomOnly }, null, 2);
   }
 
   import(text) {
@@ -50,8 +51,8 @@ export class Houses {
       file = null;
     }
     if (file?.format !== 'home-staging') throw new Error('This is not a home staging file.');
-    const { name, rooms, doors, pieces } = file;
-    const house = { ...this.create(name), rooms, doors, pieces };
+    const { name, rooms, doors, pieces, roomOnly } = file;
+    const house = { ...this.create(name), rooms, doors, pieces, roomOnly };
     this.save(house);
     return house;
   }
