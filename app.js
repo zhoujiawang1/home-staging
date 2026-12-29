@@ -57,7 +57,7 @@ function download(house) {
 function card(house) {
   const element = $('#house').content.firstElementChild.cloneNode(true);
   const on = (action, handler) => element.querySelector(`[data-action=${action}]`).addEventListener('click', handler);
-  const name = element.querySelector('input');
+  const name = element.querySelector('input[type=text]');
   name.value = house.name;
   name.addEventListener('change', () => {
     houses.save({ ...houses.get(house.id), name: name.value.trim() || house.name });
@@ -69,6 +69,9 @@ function card(house) {
     count(house.pieces.length, 'piece'),
     ...(house.rooms.length && !house.anchors.length ? ['needs lining up'] : []),
   ].join(', ');
+  const roomOnly = element.querySelector('input[type=checkbox]');
+  roomOnly.checked = !!house.roomOnly;
+  roomOnly.addEventListener('change', () => houses.save({ ...houses.get(house.id), roomOnly: roomOnly.checked }));
   on('tour', () => launch({ house, editable: false }));
   on('setup', () => launch({ house, editable: true }));
   on('export', () => download(house));

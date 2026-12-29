@@ -9,6 +9,7 @@ import {
   Line,
   LineBasicMaterial,
   LineSegments,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
@@ -22,7 +23,7 @@ import { AnchorTracker } from './anchors.js';
 import { CATALOG, createFurniture } from './furniture.js';
 import { roomName } from './houses.js';
 import { Panel } from './panel.js';
-import { alignment, apply, area, center, compose, contains, invert, longestWall, pointOnFloor, roomAt, wallSegments } from './plan.js';
+import { alignment, apply, area, center, compose, contains, invert, longestWall, pointOnFloor, roomAt, showsPiece, wallSegments } from './plan.js';
 
 const ROOM_TYPES = ['Living room', 'Bedroom', 'Kitchen', 'Dining room', 'Bathroom', 'Office', 'Hallway', 'Other'];
 const TURN_SPEED = Math.PI / 2;
@@ -40,6 +41,7 @@ export class Staging {
   camera = new PerspectiveCamera();
   raycaster = new Raycaster();
   objects = new Map();
+  headMatrix = new Matrix4();
   page = 'home';
   message = '';
   /** Corners or door sides being marked, on the floor plan, or in the real world when lining up. */
@@ -113,9 +115,8 @@ export class Staging {
   // Positions
 
   head() {
-    const { matrixWorld } = this.renderer.xr.getCamera();
-    const position = new Vector3().setFromMatrixPosition(matrixWorld);
-    const forward = new Vector3(0, 0, -1).transformDirection(matrixWorld).setY(0).normalize();
+    const position = new Vector3().setFromMatrixPosition(this.headMatrix);
+    const forward = new Vector3(0, 0, -1).transformDirection(this.headMatrix).setY(0).normalize();
     return { position, forward };
   }
 
@@ -238,6 +239,10 @@ export class Staging {
       type: () => this.addRoom(value),
       undoDoor: () => this.undoDoor(),
       deleteRoom: () => this.deleteRoom(),
+      roomOnly: () => {
+        this.house.roomOnly = !this.house.roomOnly;
+        this.save(this.house.roomOnly ? 'Showing only the room you are in.' : 'Showing other rooms through doorways.');
+      },
       align: () => this.startAlignment(),
       nextRoom: () => {
         this.alignRoom = (this.alignRoom + 1) % this.house.rooms.length;
@@ -341,6 +346,10 @@ export class Staging {
   // Every frame
 
   update(time, frame) {
+    // The renderer's own camera is a frame behind, and at the origin when the session starts.
+    const viewer = frame.getViewerPose(this.space);
+    if (!viewer) return;
+    this.headMatrix.fromArray(viewer.transform.matrix);
     const seconds = Math.min((time - this.time) / 1000, 0.1);
     this.startedAt ??= time;
     this.time = time;
@@ -441,7 +450,8 @@ export class Staging {
         this.scene.add(object);
       }
       const planFrame = this.frameAt(piece);
-      object.visible = !!planFrame;
+      // A piece stays in view while it is carried to another room.
+      object.visible = !!planFrame && (piece === this.drag?.piece || showsPiece(this.house, this.room, piece));
       if (!planFrame) continue;
       const real = compose(planFrame, piece);
       object.position.set(real.x, planFrame.y, real.z);
@@ -562,6 +572,7 @@ export class Staging {
           button('go:door', 'Mark doorways'),
           button('go:furnish', 'Furniture'),
           button('align', 'Line up by hand'),
+          button('roomOnly', this.house.roomOnly ? 'Showing: this room' : 'Showing: all rooms'),
           ...(this.room ? [button('go:delete', `Delete ${this.room.name}`)] : []),
         ],
       }),
@@ -610,6 +621,7 @@ export class Staging {
       room: this.room?.name ?? null,
       anchors: this.house?.anchors.length ?? 0,
       savingAnchor: this.tracker.busy,
+      panel: this.panel.visible ? this.panel.position.toArray() : null,
       pointers: this.pointers.some(({ line }) => line.visible),
       buttons: this.panel.visible ? this.panel.buttons.map(({ id }) => id) : [],
       marks: this.marks.length,
