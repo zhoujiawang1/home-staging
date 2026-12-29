@@ -19,11 +19,23 @@ and the app recognises the house and room the person is in.
 - Furniture models are original, because Meta's sample models fall under its SDK licence.
 - Houses are stored only in the headset's browser. Export and import move them between devices.
 
+## Direction (Tony's answers, December 2026)
+
+- Customers: real estate agents and brokerages. Each agent has their own headset.
+- Use: inside the real empty house, with furniture shown in the actual rooms.
+- Look: clean and true to size is enough.
+- Hardware budget: could exceed $3,000 if it clearly pays off.
+- **Platform: Meta.** Safari on Vision Pro cannot run mixed reality web apps, Vision Pro starts at
+  $3,699, and Bloomberg reported in December 2026 that Apple is scaling back its sales. Meta VR
+  Glasses (spring 2027, $1,299.99) run the same OS and SDKs as Quest.
+- Consequence: layouts must sync between agents' headsets, which needs accounts and a server.
+
 ## Files in `site/`
 
 - `plan.js` geometry, `houses.js` storage and the data format, `anchors.js` real-world tracking
 - `staging.js` the headset view, `panel.js` its floating panel, `furniture.js` the catalog
 - `app.js` the house list page
+- `demo/screenshots.js` (outside `site/`) renders a furnished demo house into `demo/output/`
 
 ## Status
 
