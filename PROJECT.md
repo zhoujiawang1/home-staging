@@ -32,6 +32,12 @@ and the app recognises the house and room the person is in.
   Glasses (spring 2027, $1,299.99) run the same OS and SDKs as Quest.
 - Consequence: layouts must sync between agents' headsets, which needs accounts and a server.
 
+## MVP scope (Tony, January 2027)
+
+- We map and furnish the house ourselves before the visit. Buyers only walk through and look: tour mode.
+- After the MVP, buyers can move and swap furniture during the visit. Proposed: they edit a copy, so the
+  prepared layout is never changed and the next buyer starts from it.
+
 ## Files in `site/`
 
 - `plan.js` geometry, `houses.js` storage and the data format, `anchors.js` real-world tracking
@@ -53,6 +59,7 @@ profile, and whether the boundary interrupts walking between rooms.
 2. AI placement: send a room's type, corners, doorways and the catalog sizes; receive pieces; check in
    code that they fit, do not overlap and leave doorways clear; let the person accept or undo.
    Windows need marking first. The AI key must stay on a server, never in this public site.
-3. Style presets, more furniture, and layouts shared between headsets.
+3. Buyers move and swap furniture on their own copy of the layout, with a reset.
+4. Style presets, more furniture, and layouts shared between headsets.
 
 Limits: one storey per house. Stairs are unsafe in a headset.
